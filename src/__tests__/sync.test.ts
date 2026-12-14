@@ -329,6 +329,7 @@ describe("runSync two-way behavior and protections", () => {
     const settings = makeSettings();
     const original = makeNote();
 
+    const patchSpy = vi.fn();
     const client: VideoMarkClient = {
       fetchNotes: vi
         .fn()
@@ -342,7 +343,7 @@ describe("runSync two-way behavior and protections", () => {
           count: 0,
           server_time: "2026-12-14T10:15:00Z",
         }),
-      patchNote: vi.fn(),
+      patchNote: patchSpy,
       testConnection: vi.fn(async () => ({ count: 1 })),
     };
 
@@ -354,7 +355,7 @@ describe("runSync two-way behavior and protections", () => {
 
     const stats = await runSync(vault, client, settings, state);
     expect(stats.protectedReverted).toBe(1);
-    expect(client.patchNote).not.toHaveBeenCalled();
+    expect(patchSpy).not.toHaveBeenCalled();
     expect(await vault.read(path)).toContain("https://www.tiktok.com/@chef/video/999");
   });
 

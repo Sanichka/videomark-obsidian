@@ -168,7 +168,7 @@ export class VideoMarkSettingTab extends PluginSettingTab {
     const statusBox = containerEl.createDiv({ cls: "videomark-status-box" });
     const lastSyncText = this.plugin.state.lastSyncedAt ?? "Never";
     const summaryText = this.plugin.state.lastSyncSummary ?? "No sync run yet";
-    statusBox.createEl("div", { text: `Last synced: ${lastSyncText}` });
-    statusBox.createEl("div", { text: `Result: ${summaryText}` });
+    statusBox.createDiv({ text: `Last synced: ${lastSyncText}` });
+    statusBox.createDiv({ text: `Result: ${summaryText}` });
   }
 }

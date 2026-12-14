@@ -77,8 +77,7 @@ export function sanitizeObsidianTags(tags: string[] | null | undefined): string[
 }
 
 export function sanitizePathSegment(raw: string, fallback = "Untitled"): string {
-  const cleaned = raw
-    .replace(/[\x00-\x1f\x7f]/g, "")
+  const cleaned = stripControlChars(raw)
     .replace(/[\\/:*?"<>|#[\]^]/g, "-")
     .replace(/\s+/g, " ")
     .replace(/^\.+|\.+$/g, "")
@@ -367,7 +366,7 @@ function parseYamlScalar(raw: string): string {
   if (!raw) return "";
   if (raw.startsWith('"') && raw.endsWith('"') && raw.length >= 2) {
     try {
-      const parsed = JSON.parse(raw);
+      const parsed: unknown = JSON.parse(raw);
       return typeof parsed === "string" ? parsed : String(parsed);
     } catch {
       return raw.slice(1, -1);
@@ -377,6 +376,17 @@ function parseYamlScalar(raw: string): string {
     return raw.slice(1, -1).replace(/''/g, "'");
   }
   return raw;
+}
+
+function stripControlChars(value: string): string {
+  let out = "";
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code >= 32 && code !== 127) {
+      out += value[i];
+    }
+  }
+  return out;
 }
 
 function parseInlineYamlList(raw: string): string[] {
