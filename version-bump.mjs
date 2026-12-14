@@ -1,6 +1,10 @@
 import { readFileSync, writeFileSync } from "fs";
 
-const targetVersion = process.env.npm_package_version;
+const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+const targetVersion = process.env.npm_package_version || pkg.version;
+if (!targetVersion) {
+  throw new Error("Unable to determine target version from npm_package_version or package.json");
+}
 
 const manifest = JSON.parse(readFileSync("manifest.json", "utf8"));
 const { minAppVersion } = manifest;
