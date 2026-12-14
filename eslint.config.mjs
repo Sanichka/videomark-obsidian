@@ -18,5 +18,8 @@ export default defineConfig([
         },
       },
     },
+    rules: {
+      "obsidianmd/no-unsupported-api": "error",
+    },
   },
 ]);

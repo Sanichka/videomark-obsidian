@@ -3,6 +3,7 @@ import {
   Notice,
   PluginSettingTab,
   Setting,
+  requireApiVersion,
   type SettingDefinitionItem,
 } from "obsidian";
 import { VideoMarkApiClient, normalizeBaseUrl } from "./api";
@@ -127,7 +128,9 @@ export class VideoMarkSettingTab extends PluginSettingTab {
                     btn.setDisabled(true);
                     try {
                       await this.plugin.syncNow(false);
-                      this.update();
+                      if (requireApiVersion("1.13.0")) {
+                        this.update();
+                      }
                     } finally {
                       btn.setDisabled(false);
                     }
@@ -145,7 +148,9 @@ export class VideoMarkSettingTab extends PluginSettingTab {
                   btn.setDisabled(true);
                   try {
                     await this.plugin.syncNow(true);
-                    this.update();
+                    if (requireApiVersion("1.13.0")) {
+                      this.update();
+                    }
                   } finally {
                     btn.setDisabled(false);
                   }
