@@ -1,6 +1,6 @@
 {
   "name": "videomark-obsidian",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Official VideoMark plugin for Obsidian — two-way sync for AI video notes.",
   "main": "main.js",
   "scripts": {
